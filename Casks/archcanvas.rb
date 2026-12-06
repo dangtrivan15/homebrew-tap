@@ -1,14 +1,14 @@
 cask "archcanvas" do
-  version "0.21.0"
+  version "0.22.0"
 
   on_arm do
     url "https://github.com/dangtrivan15/archcanvas/releases/download/v#{version}/ArchCanvas-aarch64.dmg"
-    sha256 "8f1367da27ae93eb8763405f61c61c1e1c0de88e51323d5d1a806ca66a9e634e"
+    sha256 "e703893a9a52e4bc476100fc0cdbc75460324a3f3896e0ab44876db48980e6e0"
   end
 
   on_intel do
     url "https://github.com/dangtrivan15/archcanvas/releases/download/v#{version}/ArchCanvas-x64.dmg"
-    sha256 "65a4556c3dd4dc11b3acb66ae509f70c66bb4cce73d7b9634fc6a13f93a1489c"
+    sha256 "0dd16316d0647a6c0d73c4b7c012ead51938acb8553b0b98235f950320256707"
   end
 
   name "ArchCanvas"
