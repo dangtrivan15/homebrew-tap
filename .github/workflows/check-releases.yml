@@ -99,6 +99,14 @@ jobs:
             case "$cask_file" in Formula/*) kind=formula ;; *) kind=cask ;; esac
             echo "::group::Checking $cask_name"
 
+            # Retired packages have no new release assets to fetch; skip them
+            # before any network call.
+            if grep -Eq '^[[:space:]]*(deprecate|disable)!' "$cask_file"; then
+              echo "Skipping $cask_name: deprecated or disabled"
+              echo "::endgroup::"
+              continue
+            fi
+
             # Extract current version
             current_version=$(grep -m1 'version "' "$cask_file" | sed 's/.*version "//;s/".*//')
 
