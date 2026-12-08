@@ -15,6 +15,8 @@ cask "archcanvas" do
   desc "Visual architecture canvas for designing and documenting software systems"
   homepage "https://github.com/dangtrivan15/archcanvas"
 
+  deprecate! date: "2026-12-09", because: "is retired: use the web app at https://app.archcanvas.dev"
+
   app "ArchCanvas.app"
 
   zap trash: [
