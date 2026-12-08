@@ -90,10 +90,13 @@ jobs:
 
           updated=0
 
-          for cask_file in Casks/*.rb; do
+          # Casks and formulae share the fields this reads: version, homepage, and
+          # url/sha256 pairs in order of appearance.
+          for cask_file in Casks/*.rb Formula/*.rb; do
             [ -f "$cask_file" ] || continue
 
             cask_name=$(basename "$cask_file" .rb)
+            case "$cask_file" in Formula/*) kind=formula ;; *) kind=cask ;; esac
             echo "::group::Checking $cask_name"
 
             # Extract current version
@@ -170,17 +173,17 @@ jobs:
 
             # Commit this cask individually for clean history
             git add "$cask_file"
-            git commit -m "Update $cask_name cask to v$latest_version"
+            git commit -m "Update $cask_name $kind to v$latest_version"
 
             updated=$((updated + 1))
             echo "::endgroup::"
           done
 
           if [ "$updated" -gt 0 ]; then
-            echo "### $updated cask(s) updated" >> "$GITHUB_STEP_SUMMARY"
+            echo "### $updated cask(s)/formula(e) updated" >> "$GITHUB_STEP_SUMMARY"
             git pull --rebase origin main
             git push
           else
-            echo "### All casks up to date" >> "$GITHUB_STEP_SUMMARY"
-            echo "All casks are up to date"
+            echo "### All casks and formulae up to date" >> "$GITHUB_STEP_SUMMARY"
+            echo "All casks and formulae are up to date"
           fi
