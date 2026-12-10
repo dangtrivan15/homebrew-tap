@@ -89,6 +89,8 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
           updated=0
+          # Packages left on their old version because an asset download failed.
+          failed_packages=()
 
           # Casks and formulae share the fields this reads: version, homepage, and
           # url/sha256 pairs in order of appearance.
@@ -167,6 +169,7 @@ jobs:
 
             if [ "$failed" = true ]; then
               echo "Skipping $cask_name due to download failure"
+              failed_packages+=("$cask_name v$latest_version")
               echo "::endgroup::"
               continue
             fi
@@ -191,7 +194,21 @@ jobs:
             echo "### $updated cask(s)/formula(e) updated" >> "$GITHUB_STEP_SUMMARY"
             git pull --rebase origin main
             git push
-          else
+          fi
+
+          # A failed download leaves a package on its old version. The packages
+          # that did update are pushed above; the run then fails so the miss is
+          # seen instead of passing as up to date. The next run retries it.
+          if [ "${#failed_packages[@]}" -gt 0 ]; then
+            {
+              echo "### Not updated: a release asset could not be downloaded"
+              printf -- '- %s\n' "${failed_packages[@]}"
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::Not updated, a release asset could not be downloaded: ${failed_packages[*]}"
+            exit 1
+          fi
+
+          if [ "$updated" -eq 0 ]; then
             echo "### All casks and formulae up to date" >> "$GITHUB_STEP_SUMMARY"
             echo "All casks and formulae are up to date"
           fi
