@@ -1,7 +1,7 @@
 class ArchcanvasCli < Formula
   desc "Headless CLI that validates and resolves ArchCanvas architecture files"
   homepage "https://github.com/dangtrivan15/archcanvas"
-  version "0.31.1"
+  version "0.32.0"
   license "Elastic-2.0"
 
   # Each release asset is a standalone binary; check-releases.yml bumps the
@@ -9,22 +9,22 @@ class ArchcanvasCli < Formula
   on_macos do
     on_arm do
       url "https://github.com/dangtrivan15/archcanvas/releases/download/v#{version}/archcanvas-darwin-arm64"
-      sha256 "0caf3a8219f77d0ee0445e94e1b8eb80e0eb2207202c2a41f656f5fec61ba68e"
+      sha256 "4030a30bb8800b1b06882d51a077904204db401476b378af43c0c5a61fa4eee2"
     end
     on_intel do
       url "https://github.com/dangtrivan15/archcanvas/releases/download/v#{version}/archcanvas-darwin-x64"
-      sha256 "bcaa54aacb8590ef1632c32befebf3b5190b661b38673a50a5fba0348aa40e80"
+      sha256 "d887c856c65dc1b2494da51141620860bfec165067458711a897d27070fc535d"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/dangtrivan15/archcanvas/releases/download/v#{version}/archcanvas-linux-arm64"
-      sha256 "de0451b6b863aa95fdf82ae963a9facc3197af2d6a43dd88857a66e174607a05"
+      sha256 "43dcd1f557df72bb251f2682d8f1e786ed042af0b782c7c7461c30bc477139e1"
     end
     on_intel do
       url "https://github.com/dangtrivan15/archcanvas/releases/download/v#{version}/archcanvas-linux-x64"
-      sha256 "3d01210312b7f80f4f7372e98deed41feced0bcb4347106e284f8334b6ce4a74"
+      sha256 "5a39fb1da97bcfe01214d9c304dcca9196d1662ec9cf1c388960a389853033b5"
     end
   end
 
