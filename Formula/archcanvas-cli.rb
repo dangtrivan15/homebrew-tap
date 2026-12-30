@@ -2,7 +2,7 @@ class ArchcanvasCli < Formula
   desc "Headless CLI that validates and resolves ArchCanvas architecture files"
   homepage "https://github.com/dangtrivan15/archcanvas"
   version "0.38.0"
-  license "Elastic-2.0"
+  license any_of: ["Elastic-2.0", "AGPL-3.0-only"]
 
   # Each release asset is a standalone binary; check-releases.yml bumps the
   # version and these four sha256 values, in this order.
